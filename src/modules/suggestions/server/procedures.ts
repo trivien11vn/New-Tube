@@ -13,8 +13,7 @@ export const suggestionsRouter = createTRPCRouter({
                 cursor: z.object({
                     id: z.string().uuid(),
                     updatedAt: z.date()
-                })
-                    .nullish(),
+                }).nullish(),
                 limit: z.number().min(1).max(100)
             })
         )

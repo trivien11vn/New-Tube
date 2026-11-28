@@ -45,7 +45,7 @@ const SuggestionsSectionSkeleton = () => {
 }
 export const SuggestionsSectionSuspense = ({ videoId, isManual }: SuggestionsSectionProps) => {
     const [suggestions, query] = trpc.suggestions.getMany.useSuspenseInfiniteQuery({
-        videoId,
+        videoId: videoId,
         limit: DEFAULT_LIMIT
     }, {
         getNextPageParam: (lastPage) => lastPage.nextCursor

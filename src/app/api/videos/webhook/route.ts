@@ -102,8 +102,8 @@ export const POST = async (request: Request) => {
                 uploadedThumbnail,
                 uploadedPreview
             ] = await utapi.uploadFilesFromUrl([
-                tempPreviewUrl,
-                tempThumbnailUrl
+                tempThumbnailUrl,
+                tempPreviewUrl
             ])
 
             if (!uploadedThumbnail.data || !uploadedPreview.data) {

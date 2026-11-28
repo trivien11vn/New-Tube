@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import { Avatar, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 
 const avatarVariants = cva("", {
@@ -39,6 +39,9 @@ export const UserAvatar = ({
                 src={imageUrl}
                 alt={name}
             />
+            <AvatarFallback>
+                {name.charAt(0).toUpperCase()}
+            </AvatarFallback>
         </Avatar>
     )
-}
+}
