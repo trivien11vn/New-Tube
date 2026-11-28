@@ -291,7 +291,13 @@ export const videosRouter = createTRPCRouter({
                 .innerJoin(users, eq(videos.userId, users.id))
                 .leftJoin(viewerReactions, eq(viewerReactions.videoId, videos.id))
                 .leftJoin(viewerSubscriptions, eq(viewerSubscriptions.creatorId, users.id))
-                .where(eq(videos.id, input.id));
+                .where(and(
+                    eq(videos.id, input.id),
+                    or(
+                        eq(videos.visibility, 'public'),
+                        userId ? eq(videos.userId, userId) : undefined
+                    )
+                ));
 
 
             if (!existingVideo) {
