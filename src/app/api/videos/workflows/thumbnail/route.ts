@@ -57,7 +57,7 @@ export const { POST } = serve(
                 body: JSON.stringify({
                     prompt,
                     n: 1,
-                    model: "gpt-image-1",
+                    model: "gpt-image-2.5-flare",
                     size: "1536x1024",
                 }),
             });
